@@ -400,18 +400,6 @@
   }
 
 
-  /* Export-safe mode for html2canvas */
-  #capture.exporting,
-  #capture.exporting *{
-    backdrop-filter:none !important;
-    -webkit-backdrop-filter:none !important;
-  }
-  #capture.exporting .ambient{
-    filter:none !important;
-    opacity:.08 !important;
-  }
-
-
   /* Rectangular main tweet canvas */
   #capture,
   .preview-shell,
@@ -447,8 +435,8 @@
       <div class="field"><label>아이디 / 핸들</label><input id="handle" type="text" value="아이디" /></div>
       <div class="field"><label>프로필 사진</label><div class="filebox"><input id="profileImage" type="file" accept="image/*" /></div></div>
       <div class="row">
-        <div class="field"><label>프로필 사진 가로 위치</label><div class="range-row"><input id="profilePosX" type="range" min="0" max="100" value="50" /><span class="tiny-num" id="profilePosXVal">50%</span></div></div>
-        <div class="field"><label>프로필 사진 세로 위치</label><div class="range-row"><input id="profilePosY" type="range" min="0" max="100" value="50" /><span class="tiny-num" id="profilePosYVal">50%</span></div></div>
+        <div class="field"><label>프로필 사진 가로 위치</label><div class="range-row"><input id="profilePosX" type="range" min="-100" max="200" value="50" /><span class="tiny-num" id="profilePosXVal">50%</span></div></div>
+        <div class="field"><label>프로필 사진 세로 위치</label><div class="range-row"><input id="profilePosY" type="range" min="-100" max="200" value="50" /><span class="tiny-num" id="profilePosYVal">50%</span></div></div>
       </div>
       <div class="field">
         <label>프로필 사진 확대 / 축소</label>
@@ -478,8 +466,8 @@
         <textarea id="mainDesc">간단한 페어 설명을 적어주세요</textarea>
       </div>
       <div class="row">
-        <div class="field"><label>메인 가로 위치</label><div class="range-row"><input id="mainPosX" type="range" min="0" max="100" value="50" /><span class="tiny-num" id="mainPosXVal">50%</span></div></div>
-        <div class="field"><label>메인 세로 위치</label><div class="range-row"><input id="mainPosY" type="range" min="0" max="100" value="50" /><span class="tiny-num" id="mainPosYVal">50%</span></div></div>
+        <div class="field"><label>메인 가로 위치</label><div class="range-row"><input id="mainPosX" type="range" min="-100" max="200" value="50" /><span class="tiny-num" id="mainPosXVal">50%</span></div></div>
+        <div class="field"><label>메인 세로 위치</label><div class="range-row"><input id="mainPosY" type="range" min="-100" max="200" value="50" /><span class="tiny-num" id="mainPosYVal">50%</span></div></div>
       </div>
       <div class="field">
         <label>메인 일러스트 확대 / 축소</label>
@@ -490,8 +478,8 @@
       </div>
       <div class="field"><label>배경 일러스트</label><div class="filebox"><input id="bgImage" type="file" accept="image/*" /></div></div>
       <div class="row">
-        <div class="field"><label>배경 가로 위치</label><div class="range-row"><input id="bgPosX" type="range" min="0" max="100" value="50" /><span class="tiny-num" id="bgPosXVal">50%</span></div></div>
-        <div class="field"><label>배경 세로 위치</label><div class="range-row"><input id="bgPosY" type="range" min="0" max="100" value="50" /><span class="tiny-num" id="bgPosYVal">50%</span></div></div>
+        <div class="field"><label>배경 가로 위치</label><div class="range-row"><input id="bgPosX" type="range" min="-100" max="200" value="50" /><span class="tiny-num" id="bgPosXVal">50%</span></div></div>
+        <div class="field"><label>배경 세로 위치</label><div class="range-row"><input id="bgPosY" type="range" min="-100" max="200" value="50" /><span class="tiny-num" id="bgPosYVal">50%</span></div></div>
       </div>
       <div class="field">
         <label>배경 일러스트 확대 / 축소</label>
@@ -687,7 +675,7 @@
   </main>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas-pro@2.6.6/dist/html2canvas-pro.min.js"></script>
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -839,8 +827,8 @@
         <div class="field"><label>제목</label><input type="text" value="${escapeHtml(c.title)}" data-key="title" data-i="${i}"></div>
         <div class="field"><label>설명</label><textarea data-key="desc" data-i="${i}">${escapeHtml(c.desc)}</textarea></div>
         <div class="row">
-          <div class="field"><label>카드 가로 위치</label><div class="range-row"><input type="range" min="0" max="100" value="${c.posX}" data-key="posX" data-i="${i}"><span class="tiny-num">${c.posX}%</span></div></div>
-          <div class="field"><label>카드 세로 위치</label><div class="range-row"><input type="range" min="0" max="100" value="${c.posY}" data-key="posY" data-i="${i}"><span class="tiny-num">${c.posY}%</span></div></div>
+          <div class="field"><label>카드 가로 위치</label><div class="range-row"><input type="range" min="-100" max="200" value="${c.posX}" data-key="posX" data-i="${i}"><span class="tiny-num">${c.posX}%</span></div></div>
+          <div class="field"><label>카드 세로 위치</label><div class="range-row"><input type="range" min="-100" max="200" value="${c.posY}" data-key="posY" data-i="${i}"><span class="tiny-num">${c.posY}%</span></div></div>
         </div>
         <div class="field">
           <label>카드 일러스트 확대 / 축소</label>
@@ -995,88 +983,6 @@
     }
   }
 
-  function parseObjectPositionValue(value){
-    const parts=String(value || "50% 50%").trim().split(/\s+/);
-    const parseOne=(v)=>{
-      if(!v) return 50;
-      if(v.endsWith("%")){
-        const n=parseFloat(v);
-        return Number.isFinite(n) ? Math.max(0,Math.min(100,n)) : 50;
-      }
-      if(v==="left" || v==="top") return 0;
-      if(v==="right" || v==="bottom") return 100;
-      return 50;
-    };
-    return {
-      x:parseOne(parts[0]),
-      y:parseOne(parts[1] || parts[0])
-    };
-  }
-
-  function drawImageCoverToCanvas(sourceImg, canvas, objectPosition){
-    const w=Math.max(1,Math.round(canvas.width));
-    const h=Math.max(1,Math.round(canvas.height));
-    const ctx=canvas.getContext("2d");
-    ctx.clearRect(0,0,w,h);
-
-    const sw=sourceImg.naturalWidth || sourceImg.width;
-    const sh=sourceImg.naturalHeight || sourceImg.height;
-    if(!sw || !sh) return;
-
-    const pos=parseObjectPositionValue(objectPosition);
-    const scale=Math.max(w/sw,h/sh);
-    const dw=sw*scale;
-    const dh=sh*scale;
-    const dx=-(dw-w)*(pos.x/100);
-    const dy=-(dh-h)*(pos.y/100);
-
-    ctx.drawImage(sourceImg,dx,dy,dw,dh);
-  }
-
-  function replaceCloneImageWithCanvas(clonedDoc, originalImg, cloneImg){
-    if(!originalImg || !cloneImg || !originalImg.src || originalImg.style.display==="none") return;
-
-    const rect=originalImg.getBoundingClientRect();
-    if(rect.width<1 || rect.height<1) return;
-
-    const c=clonedDoc.createElement("canvas");
-    c.width=Math.max(1,Math.round(rect.width*2));
-    c.height=Math.max(1,Math.round(rect.height*2));
-
-    const position=originalImg.style.objectPosition || getComputedStyle(originalImg).objectPosition || "50% 50%";
-    const zoom=parseFloat(originalImg.style.getPropertyValue("--img-zoom")) || 1;
-
-    // Draw at 2x for a crisp export.
-    const ctx=c.getContext("2d");
-    ctx.save();
-    ctx.scale(2,2);
-
-    const sw=originalImg.naturalWidth || originalImg.width;
-    const sh=originalImg.naturalHeight || originalImg.height;
-    const pos=parseObjectPositionValue(position);
-    const scale=Math.max(rect.width/sw,rect.height/sh) * zoom;
-    const dw=sw*scale;
-    const dh=sh*scale;
-    const dx=-(dw-rect.width)*(pos.x/100);
-    const dy=-(dh-rect.height)*(pos.y/100);
-    ctx.drawImage(originalImg,dx,dy,dw,dh);
-    ctx.restore();
-
-    const computed=getComputedStyle(originalImg);
-    c.style.cssText=cloneImg.style.cssText;
-    c.style.position=computed.position;
-    c.style.inset="0";
-    c.style.width="100%";
-    c.style.height="100%";
-    c.style.display="block";
-    c.style.objectFit="initial";
-    c.style.objectPosition="initial";
-    c.style.transform="none";
-    c.style.zIndex="0";
-
-    cloneImg.replaceWith(c);
-  }
-
   function freezeExportLayout(target){
     const root=target.getBoundingClientRect();
     const selectors=[
@@ -1106,7 +1012,7 @@
     return {width:root.width,height:root.height,frozen};
   }
 
-  function prepareCloneForExport(clonedDoc, layout, alpha){
+  function prepareCloneForExport(clonedDoc, layout, glassBackgrounds = []){
     const liveTarget=$("capture");
     const cloneTarget=clonedDoc.getElementById("capture");
     if(!cloneTarget) return;
@@ -1132,54 +1038,17 @@
     const cloneAmbient=cloneTarget.querySelector(".ambient");
     if(cloneAmbient) cloneAmbient.style.display="none";
 
-    // Preserve selected transparency on every glass block.
-    cloneTarget.querySelectorAll(".panel,.gallery-section,.info-block,.keywords-panel").forEach(el=>{
-      el.style.background=`rgba(255,255,255,${alpha})`;
-      el.style.backdropFilter="none";
-      el.style.webkitBackdropFilter="none";
-    });
-
-    // Main artwork: replace <img> with a pre-cropped canvas.
-    const liveMain=liveTarget.querySelector("#previewMainImage");
-    const cloneMain=cloneTarget.querySelector("#previewMainImage");
-    replaceCloneImageWithCanvas(clonedDoc,liveMain,cloneMain);
-
-    // Profile artwork.
-    const liveProfile=liveTarget.querySelector("#previewProfileImage");
-    const cloneProfile=cloneTarget.querySelector("#previewProfileImage");
-    replaceCloneImageWithCanvas(clonedDoc,liveProfile,cloneProfile);
-
-    // Archive artworks.
-    const liveCards=liveTarget.querySelectorAll("#previewGallery .fan-card");
-    const cloneCards=cloneTarget.querySelectorAll("#previewGallery .fan-card");
-    liveCards.forEach((card,i)=>{
-      const liveImg=card.querySelector(":scope > img");
-      const cloneImg=cloneCards[i]?.querySelector(":scope > img");
-      if(liveImg && cloneImg){
-        replaceCloneImageWithCanvas(clonedDoc,liveImg,cloneImg);
-      }
-    });
-
-    // Force art -> overlay -> text stacking in the export clone as well.
-    cloneTarget.querySelectorAll(".main-art-card > canvas, .fan-card > canvas").forEach(el=>{
-      el.style.zIndex="0";
-    });
-    const heroOverlay=cloneTarget.querySelector(".hero-overlay");
-    if(heroOverlay){
-      heroOverlay.style.inset="0";
-      heroOverlay.style.zIndex="10";
-    }
-    cloneTarget.querySelectorAll(".fan-card .shade").forEach(el=>{
-      el.style.inset="0";
-      el.style.zIndex="10";
-    });
-    cloneTarget.querySelectorAll(".fan-card .copy").forEach(el=>{
-      el.style.zIndex="20";
-    });
-
-    // html2canvas does not reproduce backdrop blur reliably. Remove only that
-    // effect in the clone; do NOT remove opacity or uploaded artwork.
-    cloneTarget.querySelectorAll("*").forEach(el=>{
+    // Preserve image object-position/transform without applying a second crop.
+    // Glass backgrounds are rasterized separately at the selected blur radius.
+    glassBackgrounds.forEach(({key,src})=>{
+      const el=cloneTarget.querySelector(`[data-export-key="${key}"]`);
+      if(!el) return;
+      el.style.backgroundImage=`url(${src})`;
+      el.style.backgroundSize="100% 100%";
+      el.style.backgroundOrigin="border-box";
+      el.style.backgroundClip="border-box";
+      el.style.backgroundRepeat="no-repeat";
+      el.style.backgroundColor="transparent";
       el.style.backdropFilter="none";
       el.style.webkitBackdropFilter="none";
     });
@@ -1204,7 +1073,36 @@
 
       const target=$("capture");
       const layout=freezeExportLayout(target);
-      const alpha=(parseFloat($("blockOpacity").value)||22)/100;
+
+      // Rasterize the actual backdrop separately. CSS backdrop blur in DOM
+      // renderers is approximate; Canvas filters preserve the selected radius.
+      const backdrop=await html2canvas(target,{
+        scale:2,useCORS:true,backgroundColor:"#e7e8ef",logging:false,
+        width:Math.ceil(layout.width),height:Math.ceil(layout.height),
+        onclone:doc=>{
+          prepareCloneForExport(doc,layout);
+          doc.querySelector(".preview-content").style.visibility="hidden";
+        }
+      });
+      const root=target.getBoundingClientRect();
+      const glassBackgrounds=[];
+      target.querySelectorAll(".main-art-card,.panel,.gallery-section,.info-block,.keywords-panel").forEach(el=>{
+        const rect=el.getBoundingClientRect(), css=getComputedStyle(el);
+        const radius=parseFloat(css.backdropFilter.match(/blur\(([\d.]+)px\)/)?.[1] || "0");
+        const padding=Math.ceil(radius*3*2);
+        const c=document.createElement("canvas");
+        c.width=Math.ceil(rect.width*2);c.height=Math.ceil(rect.height*2);
+        const ctx=c.getContext("2d");
+        const padded=document.createElement("canvas");
+        padded.width=c.width+padding*2;padded.height=c.height+padding*2;
+        const pctx=padded.getContext("2d");
+        pctx.drawImage(backdrop,Math.round((root.x-rect.x)*2)+padding,Math.round((root.y-rect.y)*2)+padding);
+        ctx.filter=`blur(${radius*2}px)`;
+        ctx.drawImage(padded,-padding,-padding);
+        ctx.filter="none";
+        ctx.fillStyle=css.backgroundColor;ctx.fillRect(0,0,c.width,c.height);
+        glassBackgrounds.push({key:el.dataset.exportKey,src:c.toDataURL()});
+      });
 
       const canvas=await html2canvas(target,{
         scale:2,
@@ -1221,7 +1119,7 @@
         windowWidth:Math.max(document.documentElement.clientWidth,Math.ceil(layout.width)),
         windowHeight:Math.max(document.documentElement.clientHeight,Math.ceil(layout.height)),
         onclone:(clonedDoc)=>{
-          prepareCloneForExport(clonedDoc,layout,alpha);
+          prepareCloneForExport(clonedDoc,layout,glassBackgrounds);
         }
       });
 
@@ -1235,7 +1133,7 @@
       const url=URL.createObjectURL(blob);
       const a=document.createElement("a");
       a.href=url;
-      a.download="main-tweet-v31.png";
+      a.download="main-tweet.png";
       document.body.appendChild(a);
       a.click();
       a.remove();
@@ -1353,3 +1251,4 @@
 </script>
 </body>
 </html>
+
